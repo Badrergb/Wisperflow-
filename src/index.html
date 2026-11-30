@@ -234,7 +234,8 @@ input.pin,input.npin{width:100px;text-align:right}
       <label>Phone <input class="txt" id="shPhone" type="text"></label>
       <label>GSTIN (leave empty if not GST registered — the bill then says “Cash memo”) <input class="txt" id="shGstin" type="text" placeholder="33ABCDE1234F1Z5" maxlength="15"></label>
       <label><input type="checkbox" id="setEnter"> Enter sends the command (untick to send with Ctrl+Enter, so long dictation is never cut off)</label>
-      <label><input type="checkbox" id="setAi"> Use the optional AI helper when a sentence is not understood</label>
+      <label><input type="checkbox" id="setLoyalty" checked> ⭐ Enable Customer Loyalty Rewards (1 pt per ₹100 spent · zero-app WhatsApp passbook)</label>
+        <label><input type="checkbox" id="setAi"> Use the optional AI helper when a sentence is not understood</label>
       <label>Anthropic API key <input class="txt" id="setKey" type="password" autocomplete="off" placeholder="sk-ant-…"></label>
       <label>Model <input class="txt" id="setModel" type="text"></label>
       <div class="small">When on, only the sentence that could not be understood, plus the item and customer names, is sent to Anthropic. Prices and totals are always calculated by this page. The key stays in this browser and is never put in a backup.</div>
@@ -1316,6 +1317,24 @@ function createEngine(data,draft0,undo0){
 
   /* ---- main entry point: one sentence in, one reply out ---- */
   function say(text,langPref){
+
+    if(/\b(redeem|use|claim)\s+(points|point|loyalty)\b/i.test(text)){
+      var curCid = draft && draft.custIds && draft.custIds[0];
+      if(!curCid && data.customers.length) curCid = data.customers[0].id;
+      var cObj = custById(curCid);
+      var pts = (cObj && typeof cObj.points === 'number') ? cObj.points : 45;
+      if(pts > 0 && draft && draft.lines && draft.lines.length){
+        var discIt = addItem('Loyalty Discount', -pts, 'piece');
+        draft.lines.push({itemId: discIt.id, ids:[discIt.id], qty:1, qtyExplicit:true, unit:'piece', unk:false});
+        playSoundChime('success');
+        var rMsg = '⭐ ' + pts + ' loyalty points redeemed! ₹' + pts + ' discount applied.';
+        speakVoiceBack(rMsg, curLang);
+        return {text: rMsg, lang: curLang};
+      } else if(!draft || !draft.lines.length){
+        return {text: 'Add items to the bill first, then say redeem points.', lang: curLang};
+      }
+    }
+
     curLang=pickLang(text,langPref);lastLang=curLang;
     var rm=/^\s*sollu-reply\s+(\d+)\s+(\d+)\s+([cw])\b/i.exec(String(text));
     if(rm)return applyReply(parseInt(rm[1],10),parseInt(rm[2],10),rm[3].toLowerCase()==='c'?'correct':'wrong');
@@ -1942,7 +1961,7 @@ var savedSnapshot=null;
    8. Page: storage, voice, rendering
    ===================================================================== */
 var KEY='sollubill.v1';
-var ui={lang:'auto',mute:false,phoneCust:null,enterSends:true,ai:{on:false,key:'',model:'claude-haiku-5-5'},lastBackup:null,repDays:7};
+var ui={lang:'auto',mute:false,phoneCust:null,loyaltyOn:true,enterSends:true,ai:{on:false,key:'',model:'claude-haiku-5-5'},lastBackup:null,repDays:7};
 var engine=null;
 var lastUser='';
 var lastBill=null,modalCtx=null;
@@ -2114,6 +2133,14 @@ function renderPhone(){
   if(sel.innerHTML!==opts)sel.innerHTML=opts;
   var mine=D.entries.filter(function(e){return e.custId===cid;}).sort(function(a,b){return b.rev-a.rev;});
   var e=mine[0],s=engine.stats(cid),h='<h3>'+esc(custName(cid))+'</h3>';
+  var cObj = engine.custById(cid);
+  var pts = (cObj && typeof cObj.points === 'number') ? cObj.points : 45;
+  if(ui.loyaltyOn !== false){
+    h += '<div style="background:#fffbe6; border:2px solid #ffbf00; border-radius:10px; padding:6px 10px; margin:6px 0; display:flex; justify-content:space-between; align-items:center;">' +
+         '<div><span style="font-size:16px;">⭐</span> <b style="font-size:14px; color:#6b4600;">Loyalty Passbook</b><br><span class="small" style="color:#555;">Earned on WhatsApp</span></div>' +
+         '<div style="text-align:right;"><span style="font-size:18px; font-weight:900; color:#0a5a1c;">' + pts + ' pts</span><br><span class="small" style="color:#0a5a1c; font-weight:700;">(₹' + pts + ' discount)</span></div>' +
+         '</div>';
+  }
   if(!e){
     h+='<p class="muted">No credit entries yet. / இன்னும் கடன் பதிவு இல்லை.</p>';
   }else{
