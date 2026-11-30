@@ -533,23 +533,52 @@ input.txt:focus, select.uin:focus {
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
 }
 button, select { font: inherit; }
+
+/* Catalog Category Chips */
+.catalog-chip {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.catalog-chip:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+.catalog-chip.active {
+  background: #091e42;
+  color: #ffffff;
+  border-color: #091e42;
+}
+
 </style>
 </head>
 <body>
 <header class="pos-header">
-  <div class="pos-brand">
-    <h1>⚡ Wisperflow <span style="font-weight:400; font-size:16px; opacity:0.85;">POS Terminal</span></h1>
-    <span class="badge-offline">● 100% Offline Active</span>
+  <div style="display:flex; justify-content:space-between; align-items:center; width:100%; flex-wrap:wrap; gap:10px;">
+    <div class="pos-brand">
+      <h1 style="margin:0; font-size:20px; font-weight:800; display:flex; align-items:center; gap:8px;">
+        ⚡ Wisperflow <span style="font-weight:400; font-size:14px; opacity:0.85; background:rgba(255,255,255,0.1); padding:2px 8px; border-radius:6px;">POS</span>
+      </h1>
+      <span class="badge-offline">● Offline Active</span>
+    </div>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <button id="openStoreModalBtn" style="background:#f59e0b; color:#000; font-weight:800; font-size:13px; border:none; border-radius:8px; padding:8px 14px; cursor:pointer; display:flex; align-items:center; gap:6px; box-shadow:0 2px 4px rgba(245,158,11,0.3);">
+        ✨ Register Store / Upload Bill
+      </button>
+    </div>
   </div>
-  <div class="pos-nav-tabs">
+  <div class="pos-nav-tabs" style="margin-top:8px; width:100%; overflow-x:auto; padding-bottom:2px;">
     <button class="pos-tab active" data-tab="tab-billing">🛒 Counter Register</button>
     <button class="pos-tab" data-tab="tab-udhaar">📖 Udhaar Khata</button>
     <button class="pos-tab" data-tab="tab-inventory">📦 Stock &amp; Catalog</button>
     <button class="pos-tab" data-tab="tab-reports">📊 GST &amp; Reports</button>
-    <button class="pos-tab" data-tab="tab-settings">⚙️ Settings</button>
-  </div>
-  <div>
-    <button id="openStoreModalBtn" style="background:#ffbf00; color:#000; font-weight:900; font-size:13px; border:none; border-radius:6px; padding:7px 14px; cursor:pointer;">✨ Register Store / Upload Bill</button>
+    <button class="pos-tab" data-tab="tab-settings">⚙️ Settings &amp; Hardware</button>
   </div>
 </header>
 
@@ -559,39 +588,45 @@ button, select { font: inherit; }
     <!-- Hero Voice Box -->
     <div class="voice-hero">
       <div class="voice-hero-top">
-        <div style="font-weight:800; font-size:14px; text-transform:uppercase; letter-spacing:0.5px; opacity:0.9;">🎙️ Vernacular Voice Engine (Tamil / English)</div>
-        <div style="display:flex; gap:6px; align-items:center;">
-          <button id="muteBtn" data-act="mute" style="background:rgba(255,255,255,0.15); border:none; color:#fff; font-size:12px; padding:4px 8px; border-radius:6px; cursor:pointer;">🔊 Voice on</button>
-          <select id="langSel" style="background:rgba(255,255,255,0.15); color:#fff; border:none; font-size:12px; padding:4px 6px; border-radius:6px;">
-            <option value="auto">Language: Auto</option>
-            <option value="ta">தமிழ்</option>
+        <div style="font-weight:800; font-size:13px; text-transform:uppercase; letter-spacing:0.5px; opacity:0.9; display:flex; align-items:center; gap:6px;">
+          <span>🎙️ Voice Terminal (Tamil · Tanglish · English)</span>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button id="muteBtn" data-act="mute" style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); color:#fff; font-size:12px; padding:5px 10px; border-radius:6px; cursor:pointer;">🔊 Voice on</button>
+          <select id="langSel" style="background:rgba(255,255,255,0.12); color:#fff; border:1px solid rgba(255,255,255,0.2); font-size:12px; padding:5px 8px; border-radius:6px;">
+            <option value="auto">Auto Language</option>
+            <option value="ta">தமிழ் (Tamil)</option>
             <option value="en">English</option>
           </select>
         </div>
       </div>
 
       <div class="pos-slot-bar" id="slotIndicator" style="margin-bottom:10px;">
-        <span style="font-size:12px; font-weight:800; color:#ffbf00;">SLOT:</span>
+        <span style="font-size:12px; font-weight:800; color:#f59e0b;">LIVE:</span>
         <span id="slotItem" class="pos-slot-badge">🛍️ Item: <i>Waiting...</i></span>
         <span id="slotQty" class="pos-slot-badge">⚖️ Qty: <i>--</i></span>
         <span id="slotRate" class="pos-slot-badge">🏷️ Price: <i>--</i></span>
-        <span id="slotTotal" class="pos-slot-badge" style="background:#059669; color:#fff;">💰 ₹0</span>
+        <span id="slotTotal" class="pos-slot-badge" style="background:#059669; color:#fff;">💰 Total: ₹0</span>
       </div>
 
       <div id="cmdCard">
         <textarea id="cmd" rows="2" autofocus placeholder="Speak order: '2 kg rice, 1 sunflower oil, Ramesh credit 100' or '20 rs jeera'"></textarea>
       </div>
 
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
-        <div style="display:flex; gap:8px;">
-          <button id="sendBtn" class="voice-pulse-btn" data-act="send" style="background:#ffbf00; color:#000;">⚡ Bill (Enter)</button>
-          <button id="exBtn" data-act="example" style="background:rgba(255,255,255,0.15); border:none; color:#fff; font-size:13px; padding:8px 12px; border-radius:8px; cursor:pointer;">✨ Try Example</button>
-        </div>
-        <div id="voiceNote" style="font-size:13px; opacity:0.85;"></div>
+      <div style="display:flex; gap:10px; align-items:center; margin-top:12px; flex-wrap:wrap;">
+        <button id="micBtn" style="background:#2563eb; color:#fff; font-weight:800; font-size:14px; padding:10px 20px; height:42px; border-radius:8px; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; box-shadow:0 2px 6px rgba(37,99,235,0.3);">
+          🎤 Speak
+        </button>
+        <button id="sendBtn" data-act="send" style="background:#f59e0b; color:#000; font-weight:800; font-size:14px; padding:10px 20px; height:42px; border-radius:8px; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; box-shadow:0 2px 6px rgba(245,158,11,0.3);">
+          ⚡ Bill Order (Enter)
+        </button>
+        <button id="exBtn" data-act="example" style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.25); color:#fff; font-size:13px; padding:10px 16px; height:42px; border-radius:8px; cursor:pointer; display:inline-flex; align-items:center;">
+          ✨ Try Example
+        </button>
       </div>
+      <div id="voiceNote" style="font-size:12px; color:#94a3b8; margin-top:8px;"></div>
     </div>
-
-    <!-- Assistant Message Card -->
+    <!-- Assistant Message Card --><!-- Assistant Message Card -->
     <div class="pos-card" id="replyCard">
       <h2>🤖 Assistant / உதவியாளர்</h2>
       <div id="youSaid" class="small" style="color:#64748b; font-size:13px;"></div>
@@ -601,13 +636,13 @@ button, select { font: inherit; }
 
     <!-- Fast-Touch Quick Item Tiles Catalog -->
     <div class="pos-card" id="quickCatalogCard">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h2>⚡ Fast Touch Catalog (1-Tap Add)</h2>
-        <div style="display:flex; gap:4px;">
-          <button class="pos-tab preset-btn" data-shop="kirana" style="font-size:12px; padding:3px 8px;">Kirana</button>
-          <button class="pos-tab preset-btn" data-shop="mandi" style="font-size:12px; padding:3px 8px;">Mandi</button>
-          <button class="pos-tab preset-btn" data-shop="pharmacy" style="font-size:12px; padding:3px 8px;">Pharma</button>
-          <button class="pos-tab preset-btn" data-shop="bakery" style="font-size:12px; padding:3px 8px;">Bakery</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; gap:8px;">
+        <h2 style="margin:0; font-size:16px;">⚡ Fast Touch Catalog (1-Tap Add)</h2>
+        <div style="display:flex; gap:6px;">
+          <button class="catalog-chip active" data-shop="kirana">🏪 Kirana</button>
+          <button class="catalog-chip" data-shop="mandi">🥬 Mandi</button>
+          <button class="catalog-chip" data-shop="pharmacy">💊 Pharma</button>
+          <button class="catalog-chip" data-shop="bakery">☕ Bakery</button>
         </div>
       </div>
       <div class="pos-catalog-grid" id="quickItemsContainer">
@@ -3325,7 +3360,7 @@ function syncPull(){
 }
 function renderSnaps(){
   idbAll().then(function(a){a.sort(function(x,y){return y.t-x.t;});
-    $('xSnaps').innerHTML=a.length?a.slice(0,8).map(function(s){return '<div class="row" style="margin:3px 0"><span>'+fullDate(s.t)+' · '+Math.round(s.json.length/1024)+' KB</span><button class="small" data-xact="restore" data-t="'+s.t+'">Restore</button></div>';}).join(''):'<div class="small">No snapshots yet (one is saved ~20 s after each change).</div>';});
+    if($('xSnaps')) $('xSnaps').innerHTML=a.length?a.slice(0,8).map(function(s){return '<div class="row" style="margin:3px 0"><span>'+fullDate(s.t)+' · '+Math.round(s.json.length/1024)+' KB</span><button class="small" data-xact="restore" data-t="'+s.t+'">Restore</button></div>';}).join(''):'<div class="small">No snapshots yet (one is saved ~20 s after each change).</div>';});
 }
 
 /* ---- 2. COMPLIANCE: GSTIN checksum, HSN, buyer GSTIN, GSTR-1 + e-invoice JSON ---- */
@@ -3991,6 +4026,7 @@ window.SolluBillPro.buildGstr1=buildGstr1;window.SolluBillPro.issueCN=issueCN;wi
     _origRender();
     renderQuickCatalog();
   };
+  setTimeout(renderQuickCatalog, 100);
 
 
   document.addEventListener('click', function(e){
@@ -4013,6 +4049,30 @@ window.SolluBillPro.buildGstr1=buildGstr1;window.SolluBillPro.issueCN=issueCN;wi
       if(invView) invView.style.display = (tId === 'tab-inventory') ? 'block' : 'none';
       if(repView) repView.style.display = (tId === 'tab-reports') ? 'block' : 'none';
       if(setView) setView.style.display = (tId === 'tab-settings') ? 'block' : 'none';
+    }
+  });
+
+
+  document.addEventListener('click', function(e){
+    var chip = e.target.closest('.catalog-chip');
+    if(chip && chip.getAttribute('data-shop')){
+      document.querySelectorAll('.catalog-chip').forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      var storeKey = chip.getAttribute('data-shop');
+      var preset = STORE_PRESETS[storeKey];
+      if(preset && engine){
+        engine.data.shop.name = preset.name;
+        preset.items.forEach(function(pIt){
+          var exists = engine.data.items.some(function(it){ return it.id === pIt.id; });
+          if(!exists){
+            var copy = Object.assign({}, pIt);
+            copy.stock = 50; copy.low = 5;
+            engine.data.items.unshift(copy);
+          }
+        });
+        persist(); render();
+        playSoundChime('success');
+      }
     }
   });
 
