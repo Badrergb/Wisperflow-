@@ -55,6 +55,7 @@
   - Distribute via WhatsApp merchant circles as a free PWA (Progressive Web App) that requires zero installation from app stores.
 * **Phase 2 (Hardware Partner Bundles - Months 2–3)**:
   - Partner with local thermal printer distributors to pre-install Wisperflow on budget ₹1,500 58mm Bluetooth printers.
+  - Roll out Optional WhatsApp Customer Loyalty Passbooks (1 point per ₹100 spent) to drive repeat neighborhood footfall without plastic cards or app downloads.
 * **Phase 3 (Financial Services Integration - Month 4+)**:
   - Partner with NBFCs and fintechs to offer micro-working capital loans to kiranas based on verified on-device sales history (with merchant consent).
 
