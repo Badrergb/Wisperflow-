@@ -3,7 +3,7 @@
 <head>
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wisperflow Pro – Voice POS & Smart Udhaar for Bharat</title>
@@ -29,11 +29,13 @@
   --state-danger: #dc2626;
   --radius-sm: 6px;
   --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-lg: 16px;
   --radius-full: 9999px;
   --shadow-subtle: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
   --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.03);
+  --shadow-elevated: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Tamil", sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
 }
 
 * { box-sizing: border-box; }
@@ -51,7 +53,7 @@ html, body {
 .pos-header {
   background: #ffffff;
   border-bottom: 1px solid var(--border-color);
-  padding: 10px 24px;
+  padding: 12px 32px;
   position: sticky;
   top: 0;
   z-index: 50;
@@ -59,12 +61,13 @@ html, body {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
 }
 .pos-brand-row {
   display: flex;
   align-items: center;
   gap: 14px;
+  flex-shrink: 0;
 }
 .pos-brand-mark {
   display: flex;
@@ -74,30 +77,31 @@ html, body {
   color: #0f172a;
 }
 .pos-logo-badge {
-  width: 34px;
-  height: 34px;
-  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
-  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #0b0f19 0%, #1e1b4b 100%);
+  border-radius: 9px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.15);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 .pos-brand-text {
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 800;
-  letter-spacing: -0.4px;
+  letter-spacing: -0.5px;
   color: #0f172a;
   display: flex;
   align-items: center;
   gap: 6px;
 }
 .pos-brand-tag {
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 800;
-  letter-spacing: 0.5px;
-  color: #4f46e5;
-  background: #eef2ff;
+  letter-spacing: 0.8px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
   padding: 2px 7px;
   border-radius: var(--radius-full);
 }
@@ -105,7 +109,7 @@ html, body {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 12px;
+  padding: 5px 13px;
   background: #f1f5f9;
   border: 1px solid #e2e8f0;
   border-radius: var(--radius-full);
@@ -113,6 +117,7 @@ html, body {
   font-weight: 600;
   color: #334155;
   cursor: pointer;
+  white-space: nowrap;
   transition: all 0.15s ease;
 }
 .pos-store-pill:hover {
@@ -133,27 +138,20 @@ html, body {
 .pos-tab {
   background: transparent;
   border: none;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
   color: #64748b;
-  padding: 6px 12px;
+  padding: 6px 14px;
   border-radius: var(--radius-full);
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   white-space: nowrap;
   transition: all 0.15s ease;
 }
-.pos-cta-btn {
-  white-space: nowrap;
-}
-.pos-store-pill {
-  white-space: nowrap;
-}
 .pos-tab:hover {
   color: #0f172a;
-  background: rgba(0, 0, 0, 0.03);
 }
 .pos-tab.active {
   background: #ffffff;
@@ -167,18 +165,21 @@ html, body {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
 .pos-status-chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   font-size: 12px;
   font-weight: 700;
   color: #059669;
   background: #ecfdf5;
   border: 1px solid #a7f3d0;
-  padding: 4px 10px;
+  padding: 5px 12px;
   border-radius: var(--radius-full);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .pos-cta-btn {
   background: #0f172a;
@@ -186,12 +187,13 @@ html, body {
   border: none;
   font-size: 13px;
   font-weight: 700;
-  padding: 7px 15px;
+  padding: 7px 16px;
   border-radius: var(--radius-full);
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
   transition: all 0.15s ease;
   box-shadow: 0 2px 4px rgba(15, 23, 42, 0.12);
 }
@@ -204,14 +206,14 @@ html, body {
 .pos-layout {
   max-width: 1440px;
   margin: 18px auto 30px;
-  padding: 0 24px;
+  padding: 0 32px;
   display: grid;
   grid-template-columns: 1fr 430px;
-  gap: 20px;
+  gap: 22px;
   align-items: start;
 }
-@media (max-width: 1024px) {
-  .pos-layout { grid-template-columns: 1fr; }
+@media (max-width: 1080px) {
+  .pos-layout { grid-template-columns: 1fr; padding: 0 20px; }
 }
 
 /* Left Workspace */
@@ -223,12 +225,12 @@ html, body {
 
 /* Voice Terminal Hero Command Center */
 .voice-hero {
-  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+  background: linear-gradient(135deg, #0b0f19 0%, #151b32 45%, #1e1b4b 100%);
   border-radius: var(--radius-lg);
-  padding: 22px 26px;
+  padding: 24px 28px;
   color: #ffffff;
-  box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--shadow-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   position: relative;
   overflow: hidden;
 }
@@ -237,19 +239,56 @@ html, body {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 12px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
-.voice-hero-title {
-  font-size: 12.5px;
+.voice-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: 1px;
+  letter-spacing: 0.8px;
   text-transform: uppercase;
   color: #93c5fd;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  background: rgba(147, 197, 253, 0.12);
+  border: 1px solid rgba(147, 197, 253, 0.22);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
 }
+.voice-wave-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+}
+.voice-hero-heading {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  color: #ffffff;
+  margin: 10px 0 4px 0;
+  line-height: 1.25;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.voice-hero-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 30px;
+  color: #93c5fd;
+}
+.voice-hero-sub {
+  font-size: 13.5px;
+  color: #94a3b8;
+  margin: 0 0 16px 0;
+  line-height: 1.45;
+  max-width: 680px;
+}
+
 .pos-slot-bar {
   display: flex;
   align-items: center;
@@ -267,25 +306,30 @@ html, body {
   color: #e2e8f0;
 }
 
-/* Command Textarea Input */
+/* Command Textarea Input - Frosted Studio Console */
 #cmd {
   width: 100%;
-  background: #ffffff;
-  color: #0f172a;
-  border: 2px solid transparent;
+  background: rgba(15, 23, 42, 0.65);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
   border-radius: var(--radius-md);
   padding: 12px 16px;
   font-family: inherit;
   font-size: 14.5px;
-  line-height: 1.4;
+  line-height: 1.45;
   resize: none;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
   outline: none;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
   transition: all 0.15s ease;
+  backdrop-filter: blur(8px);
+}
+#cmd::placeholder {
+  color: rgba(255, 255, 255, 0.45);
 }
 #cmd:focus {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+  border-color: #38bdf8;
+  background: rgba(15, 23, 42, 0.85);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25), inset 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 /* Surface Cards */
@@ -306,40 +350,50 @@ html, body {
   gap: 8px;
 }
 
-/* Product Catalog Grid */
+/* Product Catalog Grid - Perfectly Balanced 5 Columns */
 .pos-catalog-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+  grid-template-columns: repeat(5, 1fr);
   gap: 10px;
   margin-top: 12px;
+}
+@media (max-width: 1200px) {
+  .pos-catalog-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .pos-catalog-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 .pos-item-tile {
   background: #ffffff;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  padding: 10px 12px;
+  padding: 12px 14px;
   cursor: pointer;
   text-align: left;
   transition: all 0.15s ease;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 80px;
+  min-height: 84px;
 }
 .pos-item-tile:hover {
   border-color: #2563eb;
   background: #f8faff;
-  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.08);
-  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.08);
+  transform: translateY(-2px);
 }
 .pos-item-title {
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
   color: #0f172a;
   line-height: 1.25;
 }
 .pos-item-ta {
-  font-size: 11px;
+  font-size: 11.5px;
   color: #64748b;
   margin-top: 2px;
   white-space: nowrap;
@@ -347,10 +401,10 @@ html, body {
   text-overflow: ellipsis;
 }
 .pos-item-price {
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 800;
   color: var(--state-success);
-  margin-top: 6px;
+  margin-top: 8px;
 }
 
 /* Right Panel: Order Ticket */
@@ -358,11 +412,11 @@ html, body {
   background: #ffffff;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-elevated);
   display: flex;
   flex-direction: column;
   position: sticky;
-  top: 72px;
+  top: 76px;
   overflow: hidden;
 }
 .pos-ticket-header {
@@ -371,6 +425,7 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
 }
 .pos-ticket-tabs {
   display: flex;
@@ -378,6 +433,7 @@ html, body {
   padding: 3px;
   border-radius: var(--radius-full);
   gap: 2px;
+  flex-shrink: 0;
 }
 .pos-ticket-tab {
   background: transparent;
@@ -385,9 +441,10 @@ html, body {
   font-size: 12px;
   font-weight: 600;
   color: #64748b;
-  padding: 4px 12px;
+  padding: 4px 10px;
   border-radius: var(--radius-full);
   cursor: pointer;
+  white-space: nowrap;
   transition: all 0.15s ease;
 }
 .pos-ticket-tab.active {
@@ -398,8 +455,8 @@ html, body {
 }
 .pos-ticket-body {
   padding: 16px 18px;
-  min-height: 280px;
-  max-height: 400px;
+  min-height: 340px;
+  max-height: 620px;
   overflow-y: auto;
 }
 .pos-ticket-footer {
@@ -413,7 +470,7 @@ html, body {
   gap: 10px;
 }
 .pos-pay-btn {
-  padding: 10px 14px;
+  padding: 12px 14px;
   border-radius: var(--radius-md);
   border: none;
   cursor: pointer;
@@ -421,31 +478,118 @@ html, body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  text-align: center;
+  gap: 2px;
   font-weight: 800;
   font-size: 12.5px;
+  letter-spacing: 0.2px;
   transition: all 0.15s ease;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 .pos-pay-btn:hover {
   transform: translateY(-1px);
-  filter: brightness(1.04);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
 }
 .pos-pay-btn.cash {
-  background: #059669;
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
   color: #ffffff;
+  box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
 }
 .pos-pay-btn.upi {
-  background: #2563eb;
+  background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
   color: #ffffff;
+  box-shadow: 0 2px 6px rgba(79, 70, 229, 0.25);
 }
 .pos-pay-btn.udhaar {
-  background: #d97706;
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
   color: #ffffff;
+  box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
 }
 .pos-pay-btn.print {
   background: #ffffff;
   color: #0f172a;
   border: 1px solid #cbd5e1;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+.pos-pay-btn.print:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
+/* Customer Card Chip on Ticket */
+.pos-customer-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+.pos-cust-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #e0e7ff;
+  color: #4338ca;
+  font-weight: 800;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.pos-cust-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.pos-cust-name {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: #0f172a;
+}
+.pos-cust-sub {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+/* Receipt Totals Breakdown Polish */
+#draft .totals {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1.5px dashed #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#draft .totals > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13.5px;
+  color: #475569;
+  font-weight: 600;
+}
+#draft .totals > div span:last-child {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: #0f172a;
+}
+#draft .totals .grand {
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+  padding-top: 8px;
+  margin-top: 4px;
+  border-top: 1px solid #e2e8f0;
+}
+#draft .totals .grand span:last-child {
+  font-size: 20px;
+  color: #059669;
+  font-weight: 800;
 }
 
 /* Signature Audio Wave Button */
@@ -527,44 +671,112 @@ html, body {
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
   border: 1px solid var(--border-color);
 }
-/* Order Ticket Draft & WhatsApp Polish */
-#draft table {
+
+/* Order Ticket Table Polish */
+#draft table.bill {
   width: 100%;
   border-collapse: collapse;
   font-size: 13px;
+  margin-top: 8px;
 }
-#draft table th {
+#draft table.bill th {
   color: #64748b;
-  font-weight: 600;
-  border-bottom: 1px solid #e2e8f0;
-  padding: 6px 4px;
+  font-weight: 700;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #e2e8f0;
+  padding: 8px 6px;
+  text-align: left;
 }
-#draft table td {
-  padding: 6px 4px;
+#draft table.bill th.n {
+  text-align: right;
+}
+#draft table.bill td {
+  padding: 8px 6px;
   border-bottom: 1px solid #f1f5f9;
+  color: #1e293b;
 }
-#draft div {
-  line-height: 1.6;
+#draft table.bill td.n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
 }
+#draft table.bill td .small {
+  color: #64748b;
+  font-size: 11.5px;
+  display: block;
+}
+
+/* Secondary Outline WhatsApp Share Button */
 #draft button[data-act="wa-draft"] {
-  background: #25d366 !important;
-  color: #ffffff !important;
-  border: none !important;
-  padding: 7px 14px !important;
-  border-radius: 6px !important;
+  width: 100% !important;
+  justify-content: center !important;
+  background: #f0fdf4 !important;
+  color: #15803d !important;
+  border: 1px solid #bbf7d0 !important;
+  padding: 9px 16px !important;
+  border-radius: 8px !important;
   font-weight: 700 !important;
-  font-size: 12.5px !important;
+  font-size: 13px !important;
   cursor: pointer !important;
   display: inline-flex !important;
   align-items: center !important;
   gap: 6px !important;
-  margin-top: 8px !important;
-  box-shadow: 0 2px 5px rgba(37, 211, 102, 0.25) !important;
+  margin-top: 12px !important;
+  box-shadow: 0 1px 2px rgba(21, 128, 61, 0.06) !important;
+  transition: all 0.15s ease;
 }
 #draft button[data-act="wa-draft"]:hover {
-  background: #20ba5a !important;
+  background: #dcfce7 !important;
+  border-color: #86efac !important;
 }
 
+/* Category Filter Chips */
+.catalog-chip {
+  background: #ffffff;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s ease;
+}
+.catalog-chip:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+.catalog-chip.active {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border-color: #0f172a !important;
+  font-weight: 700 !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
+}
+
+/* AI Assistant Co-Pilot */
+#replyCard {
+  border-left: 4px solid #2563eb;
+  background: #ffffff;
+}
+#replyCard h2 {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #2563eb;
+}
+#reply {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+}
 </style>
 
 </head>
@@ -594,20 +806,20 @@ html, body {
   </div>
 
   <div class="pos-nav-tabs">
-    <button class="pos-tab active" data-tab="tab-billing">🛒 Counter Register</button>
-    <button class="pos-tab" data-tab="tab-udhaar">📖 Udhaar Khata</button>
-    <button class="pos-tab" data-tab="tab-inventory">📦 Stock &amp; Catalog</button>
-    <button class="pos-tab" data-tab="tab-reports">📊 GST &amp; Reports</button>
-    <button class="pos-tab" data-tab="tab-settings">⚙️ Settings</button>
+    <button class="pos-tab active" data-tab="tab-billing">Counter Register</button>
+    <button class="pos-tab" data-tab="tab-udhaar">Udhaar Khata</button>
+    <button class="pos-tab" data-tab="tab-inventory">Stock &amp; Catalog</button>
+    <button class="pos-tab" data-tab="tab-reports">GST &amp; Reports</button>
+    <button class="pos-tab" data-tab="tab-settings">Settings</button>
   </div>
 
   <div class="pos-nav-actions">
     <div class="pos-status-chip">
-      <span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:#059669;"></span>
+      <span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:#059669; box-shadow:0 0 6px #059669;"></span>
       <span>100% Offline Ready</span>
     </div>
     <button id="openStoreModalBtn" onclick="window.openUniversalModal && window.openUniversalModal();" class="pos-cta-btn">
-      <span>✨ Register Store / Upload Bill</span>
+      <span>✨ Store Setup &amp; Bill Upload</span>
     </button>
   </div>
 </header>
@@ -619,12 +831,13 @@ html, body {
     <!-- Hero Voice Box -->
     <div class="voice-hero">
       <div class="voice-hero-top">
-        <div style="font-weight:800; font-size:13px; text-transform:uppercase; letter-spacing:0.5px; opacity:0.9; display:flex; align-items:center; gap:6px;">
-          <span>🎙️ Voice Terminal (Tamil · Tanglish · English)</span>
+        <div class="voice-hero-eyebrow">
+          <span class="voice-wave-dot"></span>
+          <span>VOICE-FIRST KIRANA POS · 100% OFFLINE</span>
         </div>
         <div style="display:flex; gap:8px; align-items:center;">
-          <button id="muteBtn" data-act="mute" style="background:rgba(255,255,255,0.22); border:1px solid rgba(255,255,255,0.4); color:#fff; font-size:12px; font-weight:700; padding:5px 12px; border-radius:6px; cursor:pointer;">🔊 Voice on</button>
-          <select id="langSel" style="background:rgba(255,255,255,0.12); color:#fff; border:1px solid rgba(255,255,255,0.2); font-size:12px; padding:5px 8px; border-radius:6px;">
+          <button id="muteBtn" data-act="mute" style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.25); color:#fff; font-size:12px; font-weight:700; padding:5px 12px; border-radius:var(--radius-full); cursor:pointer;">🔊 Voice on</button>
+          <select id="langSel" style="background:rgba(255,255,255,0.12); color:#fff; border:1px solid rgba(255,255,255,0.25); font-size:12px; padding:5px 10px; border-radius:var(--radius-full);">
             <option value="auto">Auto Language</option>
             <option value="ta">தமிழ் (Tamil)</option>
             <option value="en">English</option>
@@ -632,39 +845,47 @@ html, body {
         </div>
       </div>
 
-      <div class="pos-slot-bar" id="slotIndicator" style="margin-bottom:10px;">
-        <span style="font-size:12px; font-weight:800; color:#f59e0b;">LIVE:</span>
+      <h1 class="voice-hero-heading">
+        <span>Bilingual Voice Billing.</span>
+        <span class="voice-hero-italic">Instant retail counter.</span>
+      </h1>
+      <p class="voice-hero-sub">
+        Speak naturally in Tamil, Tanglish, or English. Wisperflow parses items, quantities, and prices straight into GST bills &amp; digital udhaar ledger.
+      </p>
+
+      <div class="pos-slot-bar" id="slotIndicator">
+        <span style="font-size:11.5px; font-weight:800; color:#38bdf8; letter-spacing:0.5px;">LIVE PARSER:</span>
         <span id="slotItem" class="pos-slot-badge">🛍️ Item: <i>Waiting...</i></span>
         <span id="slotQty" class="pos-slot-badge">⚖️ Qty: <i>--</i></span>
         <span id="slotRate" class="pos-slot-badge">🏷️ Price: <i>--</i></span>
-        <span id="slotTotal" class="pos-slot-badge" style="background:#059669; color:#fff;">💰 Total: ₹0</span>
+        <span id="slotTotal" class="pos-slot-badge" style="background:rgba(5, 150, 105, 0.4); border-color:#059669; color:#6ee7b7;">💰 Total: ₹0</span>
       </div>
 
       <div id="cmdCard">
         <textarea id="cmd" rows="2" autofocus placeholder="Speak order: '2 kg rice, 1 sunflower oil, Ramesh credit 100' or '20 rs jeera'"></textarea>
       </div>
 
-      <div style="display:flex; gap:10px; align-items:center; margin-top:12px; flex-wrap:wrap;">
+      <div style="display:flex; gap:10px; align-items:center; margin-top:14px; flex-wrap:wrap;">
         <button id="micBtn" onclick="window.micStart && window.micStart();" class="wisperflow-voice-btn">
           <div class="wisperflow-wave-icon">
             <span></span><span></span><span></span><span></span><span></span>
           </div>
           <span>Speak Order</span>
         </button>
-        <button id="sendBtn" data-act="send" style="background:#f59e0b; color:#000; font-weight:800; font-size:14px; padding:10px 20px; height:42px; border-radius:8px; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; box-shadow:0 2px 6px rgba(245,158,11,0.3);">
+        <button id="sendBtn" data-act="send" style="background:linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color:#0f172a; font-weight:800; font-size:13.5px; padding:10px 20px; height:42px; border-radius:8px; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; box-shadow:0 2px 6px rgba(245,158,11,0.25);">
           ⚡ Bill Order (Enter)
         </button>
-        <button id="exBtn" data-act="example" style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.25); color:#fff; font-size:13px; padding:10px 16px; height:42px; border-radius:8px; cursor:pointer; display:inline-flex; align-items:center;">
+        <button id="exBtn" data-act="example" style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.22); color:#fff; font-size:13px; font-weight:600; padding:10px 16px; height:42px; border-radius:8px; cursor:pointer; display:inline-flex; align-items:center;">
           ✨ Try Example
         </button>
       </div>
-      <div id="voiceNote" style="font-size:12px; color:#94a3b8; margin-top:8px;"></div>
+      <div id="voiceNote" style="font-size:11.5px; color:#94a3b8; margin-top:8px;"></div>
     </div>
-    <!-- Assistant Message Card --><!-- Assistant Message Card -->
+    <!-- Assistant Message Card -->
     <div class="pos-card" id="replyCard">
-      <h2>🤖 Assistant / உதவியாளர்</h2>
+      <h2>🤖 Counter Co-Pilot / உதவியாளர்</h2>
       <div id="youSaid" class="small" style="color:#64748b; font-size:13px;"></div>
-      <div id="reply" style="font-size:18px; font-weight:700; color:#1e293b; margin:4px 0;" aria-live="polite"></div>
+      <div id="reply" style="font-size:16px; font-weight:700; color:#1e293b; margin:4px 0;" aria-live="polite"></div>
       <div id="replyActions" class="row"></div>
     </div>
 
@@ -857,12 +1078,12 @@ html, body {
   <!-- RIGHT PANEL: The Active Order Register Ticket -->
   <aside class="pos-ticket-pane" aria-label="Register Ticket">
     <div class="pos-ticket-header">
-      <div style="font-weight:900; font-size:16px; color:#0f172a; display:flex; align-items:center; gap:6px;">
-        <span>🧾 Current Order Ticket</span>
+      <div class="pos-ticket-title">
+        <span>Order Ticket</span>
       </div>
       <div class="pos-ticket-tabs">
-        <button id="showTicketBtn" class="pos-ticket-tab active" onclick="window.switchRightPane && window.switchRightPane('ticket')">Register</button>
-        <button id="showPhoneBtn" class="pos-ticket-tab" onclick="window.switchRightPane && window.switchRightPane('phone')">📱 Customer WhatsApp</button>
+        <button id="showTicketBtn" class="pos-ticket-tab active" onclick="window.switchRightPane && window.switchRightPane('ticket')">Ticket</button>
+        <button id="showPhoneBtn" class="pos-ticket-tab" onclick="window.switchRightPane && window.switchRightPane('phone')">WhatsApp Khata</button>
       </div>
     </div>
 
@@ -2674,10 +2895,10 @@ function custName(id){var c=engine.custById(id);return c?c.name:'—';}
 
 function renderDraft(){
   var d=engine.draft,el=$('draft');
-  if(!d){el.innerHTML='<p class="muted">No open bill. Say an order or press “Try example”. / ஆர்டரை சொல்லுங்கள்.</p>';return;}
+  if(!d){el.innerHTML='<div style="text-align:center; padding:32px 16px; color:#64748b;"><div style="font-size:28px; margin-bottom:8px;">🧾</div><div style="font-weight:700; color:#334155;">No active draft</div><div style="font-size:12px; margin-top:4px;">Speak an order or tap items to start billing.</div></div>';return;}
   var q=engine.q();
-  var st=q?'<div class="state wait">⏳ Waiting for your answer / உங்கள் பதிலுக்காக காத்திருக்கிறேன்</div>':
-           '<div class="state ready">✅ Ready — say “yes” / “சரி” to save, or “cancel”</div>';
+  var st=q?'<div class="state wait" style="margin-top:10px;">⏳ Waiting for your answer / உங்கள் பதிலுக்காக காத்திருக்கிறேன்</div>':
+           '<div class="state ready" style="margin-top:10px;">✅ Ready — say “yes” / “சரி” to save, or “cancel”</div>';
   if(d.kind==='price'){
     var pit=engine.itemById(d.lines[0].itemId);
     el.innerHTML='<div><b>Price change</b></div><div>'+(pit?esc(pit.en)+': '+money(pit.price)+' → <b>'+money(d.newPrice)+'</b> per '+esc(UL.en[pit.unit]):'? which item')+'</div>'+st;
@@ -2692,21 +2913,30 @@ function renderDraft(){
   var rows=d.lines.map(function(l){
     if(l.itemId){
       var it=engine.itemById(l.itemId);
-      return '<tr><td>'+esc(it.en)+' <span class="small">'+esc(it.ta)+'</span></td><td class="n">'+fmtNum(l.qty)+' '+esc(UL.en[it.unit])+'</td><td class="n">'+money(it.price)+'</td><td class="n">'+money(engine.lineTotal(l))+'</td></tr>';
+      return '<tr><td><b>'+esc(it.en)+'</b><span class="small">'+esc(it.ta)+'</span></td><td class="n">'+fmtNum(l.qty)+' '+esc(UL.en[it.unit])+'</td><td class="n">'+money(it.price)+'</td><td class="n" style="font-weight:700; color:#0f172a;">'+money(engine.lineTotal(l))+'</td></tr>';
     }
     if(l.unk)return '<tr class="unres"><td colspan="4">? “'+esc(l.text)+'” — price and unit needed</td></tr>';
     return '<tr class="unres"><td colspan="4">? “'+esc(l.text)+'” — choose which one</td></tr>';
   }).join('');
   var total=engine.totalOf(d),credit=engine.creditOf(d,total),cash=round2(total-credit);
-  var cust=(d.custIds&&d.custIds.length===1)?custName(d.custIds[0]):(d.custIds?'? which '+d.custWord:'— none (cash) —');
+  var cust=(d.custIds&&d.custIds.length===1)?custName(d.custIds[0]):(d.custIds?'? which '+d.custWord:'— Direct Retail (Cash) —');
+  var initial = cust.replace(/[^a-zA-Z0-9]/g, '').charAt(0).toUpperCase() || 'R';
   el.innerHTML=
-    (d.kind==='fix'?'<div class="badge disputed" style="margin-bottom:6px">FIXING ENTRY #'+d.fixId+'</div>':'')+
-    '<div style="margin-bottom:6px">Customer: <b>'+esc(cust)+'</b></div>'+
+    (d.kind==='fix'?'<div class="badge disputed" style="margin-bottom:8px">FIXING ENTRY #'+d.fixId+'</div>':'')+
+    '<div class="pos-customer-chip">'+
+      '<div class="pos-cust-avatar">'+initial+'</div>'+
+      '<div class="pos-cust-info">'+
+        '<div class="pos-cust-name">'+esc(cust)+'</div>'+
+        '<div class="pos-cust-sub">Kirana Retail Account</div>'+
+      '</div>'+
+    '</div>'+
     (rows?'<table class="bill"><thead><tr><th>Item / பொருள்</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Amount</th></tr></thead><tbody>'+rows+'</tbody></table>':'<p class="muted">No items yet.</p>')+
-    '<div class="totals"><div class="grand"><span>Total / மொத்தம்</span><span>'+money(total)+'</span></div>'+
-    '<div><span>Cash / ரொக்கம்</span><span>'+money(cash)+'</span></div>'+
-    '<div><span>Credit / கடன்</span><span>'+money(credit)+'</span></div></div>'+st+
-    '<div class="row"><button class="small" data-act="wa-draft"'+(engine.totalOf(d)>0?'':' disabled')+'>Share on WhatsApp</button></div>';
+    '<div class="totals">'+
+      '<div class="grand"><span>Total / மொத்தம்</span><span>'+money(total)+'</span></div>'+
+      '<div><span>Cash / ரொக்கம்</span><span>'+money(cash)+'</span></div>'+
+      '<div><span>Credit / கடன்</span><span>'+money(credit)+'</span></div>'+
+    '</div>'+st+
+    '<div class="row" style="margin-top:10px;"><button class="small" data-act="wa-draft"'+(engine.totalOf(d)>0?'':' disabled')+'>📱 Share Bill via WhatsApp</button></div>';
 }
 
 function renderAlerts(){
@@ -4204,14 +4434,14 @@ window.SolluBillPro.buildGstr1=buildGstr1;window.SolluBillPro.issueCN=issueCN;wi
   function renderQuickCatalog(){
     var container = document.getElementById('quickItemsContainer');
     if(!container || !engine || !engine.data) return;
-    var items = engine.data.items.slice(0, 12);
+    var items = engine.data.items.slice(0, 10);
     container.innerHTML = '';
     items.forEach(function(it){
       var div = document.createElement('div');
       div.className = 'pos-item-tile';
       div.innerHTML = '<div class="pos-item-title">' + esc(it.en) + '</div>' +
-                      (it.ta ? '<div class="pos-item-ta">' + esc(it.ta) + '</div>' : '<div class="pos-item-ta" style="visibility:hidden;">-</div>') +
-                      '<div class="pos-item-price">' + money(it.price) + ' <span style="font-size:11px; font-weight:400; color:#64748b;">/' + esc(it.unit) + '</span></div>';
+                      (it.ta ? '<div class="pos-item-ta" title="' + esc(it.ta) + '">' + esc(it.ta) + '</div>' : '<div class="pos-item-ta" style="visibility:hidden;">-</div>') +
+                      '<div class="pos-item-price">' + money(it.price) + ' <span style="font-size:11px; font-weight:500; color:#64748b;">/' + esc(it.unit) + '</span></div>';
       div.onclick = function(){
         if(engine){
           var res = engine.say('1 ' + it.en, curLang);
