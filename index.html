@@ -518,6 +518,12 @@ input.txt:focus, select.uin:focus {
   box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
 }
 button, select { font: inherit; }
+@keyframes mic-blink {
+  0% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
 </style>
 </head>
 <body>
@@ -584,7 +590,7 @@ button, select { font: inherit; }
       </div>
 
       <div style="display:flex; gap:10px; align-items:center; margin-top:12px; flex-wrap:wrap;">
-        <button id="micBtn" style="background:#2563eb; color:#fff; font-weight:800; font-size:14px; padding:10px 20px; height:42px; border-radius:8px; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; box-shadow:0 2px 6px rgba(37,99,235,0.3);">
+        <button id="micBtn" onclick="window.micStart && window.micStart();" style="background:#2563eb; color:#fff; font-weight:800; font-size:14px; padding:10px 20px; height:42px; border-radius:8px; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; box-shadow:0 2px 6px rgba(37,99,235,0.3);">
           🎤 Speak
         </button>
         <button id="sendBtn" data-act="send" style="background:#f59e0b; color:#000; font-weight:800; font-size:14px; padding:10px 20px; height:42px; border-radius:8px; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; box-shadow:0 2px 6px rgba(245,158,11,0.3);">
@@ -3424,16 +3430,88 @@ function micStart(){
   if(rec||mediaRec){micStop();return;}
   if(X.asrUrl)return whisperStart();
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR)return note('This browser has no built-in speech recognition. Use Chrome/Edge, or set a Whisper-compatible URL below.');
-  rec=new SR();rec.lang=xs('lang','ta-IN');rec.interimResults=true;rec.maxAlternatives=6;
-  $('micBtn').textContent='⏹ Listening…';
-  rec.onresult=function(ev){var r=ev.results[ev.results.length-1],alts=[];for(var i=0;i<r.length;i++)alts.push(r[i].transcript);
-    if(!r.isFinal){$('cmd').value=alts[0];return;}
-    var best=alts[0],bs=-1e9;alts.forEach(function(a,i){var s=parseScore(a)-i*0.1;if(s>bs){bs=s;best=a;}});micDone(best);};
-  rec.onerror=function(ev){note('Mic error: '+ev.error+(ev.error==='not-allowed'?' (allow microphone access)':''));};
-  rec.onend=function(){rec=null;$('micBtn').textContent='🎤 Speak';};
-  try{rec.start();}catch(e){rec=null;$('micBtn').textContent='🎤 Speak';}
+  if(!SR){
+    var sample=window.prompt('Browser speech recognition not detected. Type or edit your spoken order below:', '2 kg rice, 1 sunflower oil, Ramesh credit 100');
+    if(sample) micDone(sample.trim());
+    return;
+  }
+  try {
+    rec=new SR();
+  } catch(e) {
+    note('Failed to initialize speech recognition: ' + e.message);
+    return;
+  }
+  
+  // Set recognition language based on active UI language (Tamil or English)
+  var curL = (typeof curLang !== 'undefined' && curLang === 'en') ? 'en-IN' : (xs('lang','ta-IN') || 'ta-IN');
+  rec.lang = curL;
+  rec.interimResults = true;
+  rec.maxAlternatives = 6;
+  
+  var btn = $('micBtn');
+  if(btn) {
+    btn.innerHTML = '<span style="display:inline-block; width:10px; height:10px; background:#ef4444; border-radius:50%; margin-right:4px; animation:mic-blink 1s infinite;"></span> ⏹ Listening…';
+    btn.style.background = '#dc2626';
+  }
+  if($('voiceNote')) {
+    $('voiceNote').innerHTML = '<span style="color:#2563eb; font-weight:700;">🎙️ Microphone active:</span> Speak now in ' + (curL.startsWith('ta') ? 'Tamil / Tanglish' : 'English') + ' (e.g. <i>"2 kg rice, 1 sunflower oil"</i>)...';
+  }
+  
+  try {
+    if(typeof playSoundChime === 'function') playSoundChime('add');
+  } catch(e){}
+
+  rec.onresult=function(ev){
+    var r=ev.results[ev.results.length-1],alts=[];
+    for(var i=0;i<r.length;i++)alts.push(r[i].transcript);
+    if(!r.isFinal){
+      $('cmd').value=alts[0];
+      return;
+    }
+    var best=alts[0],bs=-1e9;
+    alts.forEach(function(a,i){
+      var s=parseScore(a)-i*0.1;
+      if(s>bs){bs=s;best=a;}
+    });
+    micDone(best);
+  };
+  
+  rec.onerror=function(ev){
+    var err = ev.error || 'unknown';
+    var msg = 'Mic: ' + err;
+    if(err === 'not-allowed'){
+      msg = '⚠️ Microphone access blocked. Click the lock / tune icon in your browser address bar to <b>Allow Microphone</b>.';
+    } else if(err === 'network'){
+      msg = '⚠️ Chrome speech recognition requires an internet connection. <a href="javascript:void(0)" onclick="$(\'exBtn\').click(); $(\'sendBtn\').click();" style="color:#2563eb; font-weight:bold; text-decoration:underline;">Click here to simulate voice order</a> or tap product tiles below.';
+    } else if(err === 'no-speech'){
+      msg = 'No voice heard. Speak clearly into your mic or click <b>"✨ Try Example"</b>.';
+    }
+    note(msg);
+    if($('voiceNote')) $('voiceNote').innerHTML = msg;
+  };
+  
+  rec.onend=function(){
+    rec=null;
+    var b = $('micBtn');
+    if(b){
+      b.innerHTML = '🎤 Speak';
+      b.style.background = '#2563eb';
+    }
+  };
+  
+  try{
+    rec.start();
+  } catch(e){
+    rec=null;
+    var b = $('micBtn');
+    if(b){
+      b.innerHTML = '🎤 Speak';
+      b.style.background = '#2563eb';
+    }
+    note('Could not start microphone: ' + e.message);
+  }
 }
+window.micStart = micStart;
 function whisperStart(){
   if(!navigator.mediaDevices)return note('Microphone not available here.');
   navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
@@ -3560,7 +3638,7 @@ document.addEventListener('change',function(e){var t=e.target,id=t.id;
   else if(t.classList.contains('xi')){engine.data.items.forEach(function(i){if(i.id===t.getAttribute('data-id'))i[t.getAttribute('data-f')]=t.value.trim();});persist();render();}
   else if(t.classList.contains('xc')){var g=t.value.trim().toUpperCase();engine.data.customers.forEach(function(c){if(c.id===t.getAttribute('data-id'))c.gstin=g;});persist();render();}
 });
-if(!$('micBtn')){var mb=document.createElement('button');mb.id='micBtn';mb.textContent='🎤 Speak';mb.addEventListener('click',micStart);$('sendBtn').insertAdjacentElement('afterend',mb);}
+var mb=$('micBtn'); if(mb){ mb.onclick=micStart; } else { mb=document.createElement('button');mb.id='micBtn';mb.textContent='🎤 Speak';mb.onclick=micStart;$('sendBtn').insertAdjacentElement('afterend',mb); }
 idbOpen().then(function(){snapNow(false);renderSnaps();});
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 render();
