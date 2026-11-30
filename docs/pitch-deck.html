@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
   <meta charset="utf-8">
   <title>Wisperflow - Pitch Deck</title>
   <style>
@@ -17,7 +18,8 @@
       margin: 0;
       padding: 0;
       background: #f1f5f9;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
       color: #0f172a;
     }
     .slide {
@@ -86,10 +88,11 @@
       gap: 16px;
     }
     .card {
-      background: #f8fafc;
+      background: #ffffff;
       border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 14px 16px;
+      border-radius: 10px;
+      padding: 14px 18px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
     }
     .card h3 {
       margin: 0 0 6px;
@@ -158,39 +161,39 @@
 
   <div class="print-bar no-print">
     <span>Pitch Deck Preview</span>
-    <button class="print-btn" onclick="window.print()">🖨️ Export PDF</button>
+    <button class="print-btn" onclick="window.print()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline; vertical-align:middle; margin-right:4px;"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg> Export PDF</button>
   </div>
 
   <!-- Slide 1: Cover -->
-  <div class="slide">
-    <div class="slide-header">
-      <div class="slide-tag">HACKATHON SUBMISSION · BHARAT AI &amp; MSME DIGITIZATION</div>
-      <h1>Wisperflow (Sollu Bill Pro)</h1>
-      <h2>Voice-First Billing, Digital Udhaar Khata &amp; Store Ingestion for Bharat</h2>
+  <div class="slide" style="background:#090d16; color:#ffffff; border:1px solid #1e293b;">
+    <div class="slide-header" style="border-bottom:2px solid #3b82f6;">
+      <div class="slide-tag" style="color:#60a5fa;">HACKATHON SUBMISSION · BHARAT AI &amp; MSME DIGITIZATION</div>
+      <h1 style="color:#ffffff;">Wisperflow <span style="font-family:'Instrument Serif', serif; font-style:italic; font-weight:400; color:#38bdf8;">(Sollu Bill Pro)</span></h1>
+      <h2 style="color:#94a3b8;">Voice-First Billing, Digital Udhaar Khata &amp; Store Ingestion for Bharat</h2>
     </div>
     <div class="slide-body">
-      <div class="card" style="background:#eff6ff; border-color:#bfdbfe; padding:22px 26px;">
-        <h3 style="font-size:20px; color:#1e40af; margin-bottom:10px;">Executive Summary</h3>
-        <p style="font-size:16px; line-height:1.65; margin:0; color:#1e293b;">
+      <div class="card" style="background:#0f172a; border-color:#1e293b; padding:22px 26px;">
+        <h3 style="font-size:20px; color:#60a5fa; margin-bottom:10px;">Executive Summary</h3>
+        <p style="font-size:16px; line-height:1.65; margin:0; color:#cbd5e1;">
           Wisperflow is a 100% offline, zero-subscription billing engine designed for India's 13 million micro-retailers (Kirana, Mandi, Footwear, Textiles). It turns natural spoken language in Tamil, English, and Tanglish into structured GST-ready bills, eliminates credit disputes through customer WhatsApp verification passbooks, and adapts to any retail shop in 30 seconds.
         </p>
       </div>
       <div style="margin-top:16px; display:grid; grid-template-columns:repeat(3, 1fr); gap:12px;">
-        <div class="card" style="text-align:center;">
+        <div class="card" style="background:#111827; border-color:#1f2937; text-align:center;">
           <div style="font-size:20px; font-weight:800; color:#2563eb;">100% Offline</div>
           <div style="font-size:12px; color:#64748b; margin-top:2px;">Runs in any browser without internet</div>
         </div>
-        <div class="card" style="text-align:center;">
+        <div class="card" style="background:#111827; border-color:#1f2937; text-align:center;">
           <div style="font-size:20px; font-weight:800; color:#059669;">₹0 Software Cost</div>
           <div style="font-size:12px; color:#64748b; margin-top:2px;">Free open source for local merchants</div>
         </div>
-        <div class="card" style="text-align:center;">
+        <div class="card" style="background:#111827; border-color:#1f2937; text-align:center;">
           <div style="font-size:20px; font-weight:800; color:#d97706;">Zero Secret Keys</div>
           <div style="font-size:12px; color:#64748b; margin-top:2px;">No cloud database or paid API keys</div>
         </div>
       </div>
     </div>
-    <div class="slide-footer">
+    <div class="slide-footer" style="border-color:#1e293b; color:#64748b;">
       <span>Theme: Financial Inclusion / MSME Digitization</span>
       <span>State: Tamil Nadu · Zero Secret Keys Required</span>
     </div>
@@ -204,7 +207,7 @@
     </div>
     <div class="slide-body grid-2">
       <div class="card">
-        <h3>⚡ 1. The Counter Rush</h3>
+        <h3><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline; vertical-align:middle; margin-right:4px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg> 1. The Counter Rush</h3>
         <ul>
           <li>Peak morning &amp; evening queues overwhelm single-operator counters.</li>
           <li>Typing on mobile touchscreens or complex desktop POS software creates 5–10 minute customer delays.</li>
@@ -212,7 +215,7 @@
         </ul>
       </div>
       <div class="card">
-        <h3>📉 2. Paper Khata Revenue Leakage</h3>
+        <h3><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline; vertical-align:middle; margin-right:4px;"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline><polyline points="17 18 23 18 23 12"></polyline></svg> 2. Paper Khata Revenue Leakage</h3>
         <ul>
           <li>Over 30% of neighbourhood sales operate on informal credit (*udhaar*).</li>
           <li>Paper ledgers suffer from lost scraps, unrecorded credit, and arithmetic mistakes.</li>
@@ -220,7 +223,7 @@
         </ul>
       </div>
       <div class="card">
-        <h3>💳 3. SaaS &amp; Connectivity Barrier</h3>
+        <h3><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline; vertical-align:middle; margin-right:4px;"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg> 3. SaaS &amp; Connectivity Barrier</h3>
         <ul>
           <li>Traditional cloud POS systems charge ₹5,000–₹15,000 annually.</li>
           <li>Frequent internet drops in Tier 2/3 markets paralyze web-based billing.</li>
@@ -228,7 +231,7 @@
         </ul>
       </div>
       <div class="card">
-        <h3>🗣️ 4. The Vernacular Void</h3>
+        <h3><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline; vertical-align:middle; margin-right:4px;"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg> 4. The Vernacular Void</h3>
         <ul>
           <li>Over 85% of local merchants think, calculate, and talk in their mother tongue (Tamil/Tanglish).</li>
           <li>Existing systems are English-first and reject dialect mixtures.</li>
@@ -249,7 +252,7 @@
     </div>
     <div class="slide-body grid-2">
       <div class="card">
-        <h3>🏪 Primary User Personas</h3>
+        <h3><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline; vertical-align:middle; margin-right:4px;"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg> Primary User Personas</h3>
         <ul>
           <li><b>Kirana &amp; Grocery Merchants</b>: High transaction volume, frequent credit regulars, dry grocery weight calculations.</li>
           <li><b>Mandi &amp; Vegetable Vendors</b>: Rapid fraction pricing (e.g. <i>"kaal kilo thakkali"</i> = 250g).</li>
@@ -258,7 +261,7 @@
         </ul>
       </div>
       <div class="card">
-        <h3>📱 Real Operating Constraints Respected</h3>
+        <h3><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline; vertical-align:middle; margin-right:4px;"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg> Real Operating Constraints Respected</h3>
         <ul>
           <li><b>Budget Hardware</b>: Runs smoothly on low-end ₹7,000 Android phones, old laptops, or tablets.</li>
           <li><b>Offline Reliability</b>: 100% operational during power cuts or cellular outages.</li>
@@ -281,14 +284,14 @@
     </div>
     <div class="slide-body grid-2">
       <div class="card">
-        <h3>🎙️ Bilingual Natural Voice Terminal</h3>
+        <h3><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline; vertical-align:middle; margin-right:4px;"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg> Bilingual Natural Voice Terminal</h3>
         <ul>
           <li>Understands Tamil, English, and colloquial Tanglish (e.g., <i>"oru kilo arisi, 1 sunflower oil, Ramesh credit 100"</i>).</li>
           <li>Handles fractions, grams, price changes, and stock updates on the fly.</li>
         </ul>
       </div>
       <div class="card">
-        <h3>📱 Cryptographic Customer Khata Passbook</h3>
+        <h3><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline; vertical-align:middle; margin-right:4px;"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg> Cryptographic Customer Khata Passbook</h3>
         <ul>
           <li>Every credit entry generates a verifiable WhatsApp ledger passbook.</li>
           <li>Customers confirm or dispute entries right on their phones, ending disputes.</li>
@@ -296,14 +299,14 @@
         </ul>
       </div>
       <div class="card">
-        <h3>🏪 30-Second Store &amp; Bill Ingestion</h3>
+        <h3><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline; vertical-align:middle; margin-right:4px;"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg> 30-Second Store &amp; Bill Ingestion</h3>
         <ul>
           <li>Merchants upload or paste wholesale supplier invoices.</li>
           <li>Intelligent parser strips taxes and headers, extracting product catalogs into live inventory instantly.</li>
         </ul>
       </div>
       <div class="card">
-        <h3>⚡ Instant Hardware &amp; Payment Stack</h3>
+        <h3><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline; vertical-align:middle; margin-right:4px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg> Instant Hardware &amp; Payment Stack</h3>
         <ul>
           <li>Dynamic UPI QR code generated on counter for instant customer scanning.</li>
           <li>Direct Bluetooth &amp; USB ESC/POS thermal printing with raster graphics for Tamil fonts.</li>
@@ -324,7 +327,7 @@
     </div>
     <div class="slide-body grid-2">
       <div class="card">
-        <h3>🛡️ Architectural Dependencies</h3>
+        <h3><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline; vertical-align:middle; margin-right:4px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg> Architectural Dependencies</h3>
         <ul>
           <li><b>Zero Secret API Keys</b>: Zero paid cloud APIs or database credentials required to start or run.</li>
           <li><b>Pure Web Standards</b>: Built using HTML5, Web Speech API, Web Audio API, and CSS3.</li>
@@ -333,7 +336,7 @@
         </ul>
       </div>
       <div class="card">
-        <h3>🔒 Merchant Privacy &amp; Data Sovereignty</h3>
+        <h3><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline; vertical-align:middle; margin-right:4px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg> Merchant Privacy &amp; Data Sovereignty</h3>
         <ul>
           <li><b>No Cloud Snooping</b>: Sales, inventory, and customer debt ledgers never leave the merchant's device without consent.</li>
           <li><b>Encrypted PIN Guard</b>: Optional counter PIN stops unauthorized staff access.</li>
@@ -355,27 +358,27 @@
     </div>
     <div class="slide-body grid-2">
       <div class="card">
-        <h3>🚀 Phase 1: Pilot &amp; Merchant Guilds (Month 1–2)</h3>
+        <h3><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline; vertical-align:middle; margin-right:4px;"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path></svg> Phase 1: Pilot &amp; Merchant Guilds (Month 1–2)</h3>
         <ul>
           <li>Launch 100-store pilot in Madurai &amp; Coimbatore via local Kirana Vyapar Sangam associations.</li>
           <li>Free viral distribution via merchant WhatsApp groups as an installable zero-app PWA.</li>
         </ul>
       </div>
       <div class="card">
-        <h3>🖨️ Phase 2: Hardware Bundling &amp; Loyalty (Month 3–4)</h3>
+        <h3><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline; vertical-align:middle; margin-right:4px;"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg> Phase 2: Hardware Bundling &amp; Loyalty (Month 3–4)</h3>
         <ul>
           <li>Partner with Indian Bluetooth thermal printer manufacturers to pre-package Wisperflow on budget ₹1,500 hardware.</li>
           <li>Activate automated WhatsApp customer loyalty passbooks to incentivize customer settlement.</li>
         </ul>
       </div>
       <div class="card">
-        <h3>🤝 Phase 3: Working Capital Enablement (Month 5+)</h3>
+        <h3><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline; vertical-align:middle; margin-right:4px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg> Phase 3: Working Capital Enablement (Month 5+)</h3>
         <ul>
           <li>Partner with RBI-regulated NBFCs to offer sachet micro-loans based on verified on-device sales velocity (with merchant consent).</li>
         </ul>
       </div>
       <div class="card">
-        <h3>📈 Unit Economics &amp; Sustainability</h3>
+        <h3><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline; vertical-align:middle; margin-right:4px;"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg> Unit Economics &amp; Sustainability</h3>
         <ul>
           <li>Core POS remains 100% free and open-source forever.</li>
           <li>Monetization through optional value-added services: thermal printer bundles and financial inclusion loan referral commissions.</li>
