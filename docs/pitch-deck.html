@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Wisperflow - Pitch Deck</title>
+  <style>
+    @page {
+      size: A4 landscape;
+      margin: 15mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .slide {
+      background: #ffffff;
+      width: 297mm;
+      min-height: 210mm;
+      max-height: 210mm;
+      margin: 20px auto;
+      padding: 35px 45px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    @media print {
+      body { background: transparent; }
+      .slide {
+        box-shadow: none;
+        margin: 0;
+        width: 100%;
+        height: 100vh;
+        min-height: 100vh;
+        max-height: 100vh;
+        border-radius: 0;
+        padding: 25mm 25mm;
+      }
+      .no-print { display: none; }
+    }
+    .slide-header {
+      border-bottom: 2px solid #2563eb;
+      padding-bottom: 12px;
+    }
+    .slide-number {
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    h1 {
+      margin: 4px 0 0;
+      font-size: 28px;
+      color: #0f172a;
+    }
+    h2 {
+      margin: 4px 0 0;
+      font-size: 20px;
+      color: #2563eb;
+    }
+    .slide-body {
+      flex: 1;
+      padding: 24px 0;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: #0f172a;
+    }
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    .slide-footer {
+      border-top: 1px solid #e2e8f0;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #64748b;
+    }
+    .highlight {
+      color: #2563eb;
+      font-weight: 700;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .print-bar {
+      position: fixed;
+      top: 15px;
+      right: 20px;
+      z-index: 1000;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .print-btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="print-bar no-print">
+    <span>Ready to export:</span>
+    <button class="print-btn" onclick="window.print()">🖨️ Print to PDF (Ctrl+P)</button>
+  </div>
+
+  <!-- Slide 1: Cover -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="badge">OFFICIAL HACKATHON SUBMISSION</div>
+      <h1>Wisperflow (Sollu Bill Pro)</h1>
+      <h2>Voice-First Billing, Digital Udhaar Khata &amp; Store Ingestion for Bharat</h2>
+    </div>
+    <div class="slide-body" style="display:flex; flex-direction:column; justify-content:center;">
+      <div class="card" style="background:#eff6ff; border-color:#bfdbfe; padding:24px;">
+        <h3 style="font-size:22px; color:#1e40af; margin-bottom:12px;">Executive Summary</h3>
+        <p style="font-size:17px; line-height:1.7; margin:0;">
+          Wisperflow is a 100% offline, zero-subscription billing engine designed for India's 13 million micro-retailers (Kirana, Mandi, Footwear, Textiles). It turns natural spoken language in Tamil, English, and Tanglish into structured GST-ready bills, eliminates credit disputes through customer WhatsApp verification passbooks, and adapts to any retail shop in 30 seconds.
+        </p>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Theme: Financial Inclusion / MSME Digitization / Bharat Retail</span>
+      <span>State: Tamil Nadu · Zero Secret Keys Required</span>
+    </div>
+  </div>
+
+  <!-- Slide 2: The Problem -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="slide-number">Slide 02 · Problem Statement</div>
+      <h1>The Kirana Bottleneck: Queues, Leakage &amp; Disputes</h1>
+    </div>
+    <div class="slide-body grid-2">
+      <div class="card">
+        <h3>1. The Counter Rush</h3>
+        <ul>
+          <li>Peak morning &amp; evening queues overwhelm single-operator counters.</li>
+          <li>Typing on mobile touchscreens or complex desktop POS software creates 5–10 minute customer delays.</li>
+          <li>Merchants have dusty or busy hands and cannot type.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>2. Paper Khata Revenue Leakage</h3>
+        <ul>
+          <li>Over 30% of neighbourhood sales operate on informal credit (*udhaar*).</li>
+          <li>Paper ledgers suffer from lost scraps, unrecorded credit, and arithmetic mistakes.</li>
+          <li>Month-end collection arguments damage long-standing customer trust.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>3. SaaS &amp; Connectivity Barrier</h3>
+        <ul>
+          <li>Traditional cloud POS systems charge ₹5,000–₹15,000 annually.</li>
+          <li>Frequent internet drops in Tier 2/3 markets paralyze web-based billing.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>4. The Vernacular Void</h3>
+        <ul>
+          <li>Over 85% of local merchants think, calculate, and talk in their regional language (Tamil/Tanglish), but existing systems are English-first.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Wisperflow Hackathon Pitch Deck</span>
+      <span>Problem Analysis</span>
+    </div>
+  </div>
+
+  <!-- Slide 3: Our Users -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="slide-number">Slide 03 · Target Users &amp; Market</div>
+      <h1>Designed for Bharat's 13+ Million Micro-Retailers</h1>
+    </div>
+    <div class="slide-body grid-2">
+      <div class="card">
+        <h3>Primary User Personas</h3>
+        <ul>
+          <li><b>Kirana &amp; Grocery Merchants</b>: High transaction volume, frequent credit regulars, dry grocery weight calculations.</li>
+          <li><b>Mandi &amp; Vegetable Vendors</b>: Rapid fraction pricing (e.g. <i>"kaal kilo thakkali"</i> = 250g).</li>
+          <li><b>Textile &amp; Footwear Shops</b>: Multi-category items ingested via paper bills in seconds.</li>
+          <li><b>Local Pharmacies &amp; Bakeries</b>: Fast walk-ins needing quick receipts and UPI QR codes.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Real Operating Constraints Respected</h3>
+        <ul>
+          <li><b>Budget Hardware</b>: Runs smoothly on low-end ₹7,000 Android phones, old laptops, or tablets.</li>
+          <li><b>Offline Reliability</b>: 100% operational during power cuts or cellular outages.</li>
+          <li><b>Zero Training Required</b>: Just speak naturally or tap 1-touch product tiles.</li>
+          <li><b>Budget Arithmetic</b>: Handles <i>"₹20 jeeragam"</i> by automatically calculating grams based on unit price.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Wisperflow Hackathon Pitch Deck</span>
+      <span>User Archetypes</span>
+    </div>
+  </div>
+
+  <!-- Slide 4: The Solution -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="slide-number">Slide 04 · Solution Architecture</div>
+      <h1>Voice-Powered Intelligence with Zero Cloud Barriers</h1>
+    </div>
+    <div class="slide-body grid-2">
+      <div class="card">
+        <h3>🎙️ Bilingual Natural Voice Terminal</h3>
+        <ul>
+          <li>Understands Tamil, English, and colloquial Tanglish (e.g., <i>"oru kilo arisi, rendu soap, Ramesh credit 100"</i>).</li>
+          <li>Handles fractions (kilo, gram, litre, packet, piece), price updates, and inventory tracking on the fly.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>📱 Cryptographic Customer Khata Passbook</h3>
+        <ul>
+          <li>Every credit entry generates a verifiable WhatsApp ledger passbook.</li>
+          <li>Customers confirm or dispute entries right on their phones, eliminating month-end credit arguments.</li>
+          <li>Optional WhatsApp Loyalty Points drive repeat neighborhood footfall.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🏪 30-Second Store &amp; Bill Ingestion</h3>
+        <ul>
+          <li>Merchants upload or paste wholesale supplier invoices.</li>
+          <li>Intelligent parser strips taxes and headers, extracting product catalogs into live inventory instantly.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>⚡ Instant Hardware &amp; Payment Stack</h3>
+        <ul>
+          <li>Dynamic UPI QR code generated on counter for instant customer scanning.</li>
+          <li>Direct Bluetooth &amp; USB ESC/POS thermal printing with raster graphics for Tamil fonts.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Wisperflow Hackathon Pitch Deck</span>
+      <span>Solution Architecture</span>
+    </div>
+  </div>
+
+  <!-- Slide 5: Dependencies & Privacy -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="slide-number">Slide 05 · Dependencies &amp; Architecture</div>
+      <h1>Zero Cloud Secrets, 100% Client-Side Privacy</h1>
+    </div>
+    <div class="slide-body grid-2">
+      <div class="card">
+        <h3>Architectural Dependencies</h3>
+        <ul>
+          <li><b>Zero Secret API Keys</b>: Zero paid cloud APIs or database credentials required to start or run.</li>
+          <li><b>Pure Web Standards</b>: Built using HTML5, Web Speech API, Web Audio API, and CSS3.</li>
+          <li><b>IndexedDB Snapshotting</b>: Full transactional persistence on-device.</li>
+          <li><b>Single Command Docker</b>: Packages in a lightweight `nginx:alpine` container.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Merchant Privacy &amp; Data Sovereignty</h3>
+        <ul>
+          <li><b>No Cloud Snooping</b>: Sales, inventory, and customer debt ledgers never leave the merchant's device without consent.</li>
+          <li><b>Encrypted PIN Guard</b>: Optional counter PIN stops unauthorized staff access.</li>
+          <li><b>1-Click Data Portability</b>: Merchants can export complete JSON backups or GSTR-1 tax tables anytime.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Wisperflow Hackathon Pitch Deck</span>
+      <span>Zero-Secret Architecture</span>
+    </div>
+  </div>
+
+  <!-- Slide 6: Launch Plan -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="slide-number">Slide 06 · Launch Plan &amp; Roadmap</div>
+      <h1>Grassroots Distribution &amp; Scale Strategy</h1>
+    </div>
+    <div class="slide-body grid-2">
+      <div class="card">
+        <h3>Phase 1: Pilot &amp; Merchant Guilds (Month 1–2)</h3>
+        <ul>
+          <li>Launch 100-store pilot in Madurai &amp; Coimbatore via local Kirana Vyapar Sangam associations.</li>
+          <li>Free viral distribution via merchant WhatsApp groups as an installable zero-app PWA.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Phase 2: Hardware Bundling &amp; Loyalty (Month 3–4)</h3>
+        <ul>
+          <li>Partner with Indian Bluetooth thermal printer manufacturers to pre-package Wisperflow on budget ₹1,500 hardware.</li>
+          <li>Activate automated WhatsApp customer loyalty passbooks to incentivize customer settlement.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Phase 3: Working Capital Enablement (Month 5+)</h3>
+        <ul>
+          <li>Partner with RBI-regulated NBFCs to offer sachet micro-loans based on verified on-device sales velocity (with merchant consent).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Unit Economics &amp; Sustainability</h3>
+        <ul>
+          <li>Core POS remains 100% free and open-source forever.</li>
+          <li>Monetization through optional value-added services: thermal printer hardware bundles and financial inclusion loan referral commissions.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Wisperflow Hackathon Pitch Deck</span>
+      <span>GTM &amp; Execution</span>
+    </div>
+  </div>
+
+  <!-- Slide 7: Why Wisperflow Wins -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="slide-number">Slide 07 · Competitive Advantage</div>
+      <h1>Why Wisperflow Wins</h1>
+    </div>
+    <div class="slide-body">
+      <table style="width:100%; border-collapse:collapse; margin-top:10px; font-size:15px;">
+        <thead>
+          <tr style="background:#0f172a; color:#ffffff; text-align:left;">
+            <th style="padding:12px 14px; border-radius:6px 0 0 0;">Feature</th>
+            <th style="padding:12px 14px;">Traditional Desktop POS</th>
+            <th style="padding:12px 14px;">Mobile Billing Apps</th>
+            <th style="padding:12px 14px; background:#2563eb; border-radius:0 6px 0 0;">Wisperflow (Our Build)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid #e2e8f0;">
+            <td style="padding:12px 14px; font-weight:700;">Data Input</td>
+            <td style="padding:12px 14px;">Keyboard / Barcode</td>
+            <td style="padding:12px 14px;">Typing on phone screen</td>
+            <td style="padding:12px 14px; font-weight:700; color:#2563eb; background:#eff6ff;">Bilingual Voice (Tamil/English)</td>
+          </tr>
+          <tr style="border-bottom:1px solid #e2e8f0;">
+            <td style="padding:12px 14px; font-weight:700;">Internet Requirement</td>
+            <td style="padding:12px 14px;">Always online</td>
+            <td style="padding:12px 14px;">Cloud synced</td>
+            <td style="padding:12px 14px; font-weight:700; color:#059669; background:#eff6ff;">100% Offline Capable</td>
+          </tr>
+          <tr style="border-bottom:1px solid #e2e8f0;">
+            <td style="padding:12px 14px; font-weight:700;">Software Cost</td>
+            <td style="padding:12px 14px;">₹5,000–₹15,000 / year</td>
+            <td style="padding:12px 14px;">₹2,000 / year SaaS</td>
+            <td style="padding:12px 14px; font-weight:700; color:#059669; background:#eff6ff;">₹0 / Free &amp; Open Source</td>
+          </tr>
+          <tr style="border-bottom:1px solid #e2e8f0;">
+            <td style="padding:12px 14px; font-weight:700;">Udhaar Dispute Prevention</td>
+            <td style="padding:12px 14px;">None (Paper/Internal)</td>
+            <td style="padding:12px 14px;">Unidirectional SMS alert</td>
+            <td style="padding:12px 14px; font-weight:700; color:#2563eb; background:#eff6ff;">Interactive WhatsApp Passbook</td>
+          </tr>
+          <tr>
+            <td style="padding:12px 14px; font-weight:700;">Setup Time</td>
+            <td style="padding:12px 14px;">Hours to Days</td>
+            <td style="padding:12px 14px;">30–60 minutes</td>
+            <td style="padding:12px 14px; font-weight:700; color:#2563eb; background:#eff6ff;">Under 30 Seconds (Bill Upload)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="slide-footer">
+      <span>Wisperflow · Sollu Bill Pro</span>
+      <span>Empowering Bharat's Local Economy</span>
+    </div>
+  </div>
+
+</body>
+</html>
