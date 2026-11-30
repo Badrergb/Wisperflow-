@@ -117,3 +117,18 @@ To make Sollu Bill the undisputed gold-standard voice billing tool for Bharat re
 | **P1 (High)** | Add audio chime confirmations (AudioContext beeps on item added). | Instantly demonstrates counter-speed viability in the demo video. |
 | **P1 (High)** | Prepare 3-Minute Demo Video script focusing on Tamil/English voice billing and fraud-free Udhaar. | Directly hits Hackathon grading criteria. |
 | **P2 (Polish)** | Clean up UI into a focused, modular layout with high contrast for shop counters. | Professional presentation for judges. |
+
+
+---
+
+## Part 4: EGM Audit on Universal Store Adaptation & Bill Upload
+
+### Goldfish Stress-Test (Failure Modes in Bill Upload & Custom Shops):
+1. **Messy Receipt Formatting**: Paper bills contain headers, dates, tax splits (CGST/SGST), and subtotals. If parsed blindly, words like 'Cash Memo' or 'Subtotal' get mistakenly added as stock items.
+2. **Zero-Secret Constraint**: A hackathon project cannot depend on paid cloud OCR (Google Vision / AWS Textract) because it must start without API keys.
+3. **Compound Names in Non-Grocery Stores**: Clothing and hardware have complex item names (e.g. 'Linen Shirt XL', 'Silk Saree 5.5m'). The parser must tokenize compound names and dynamically rebuild the vocabulary index.
+
+### Elephant Resolution Architecture:
+1. **Heuristic Bill Parsing Engine**: Cleans header noise and extracts structured lines: [Product Name] [Qty] [Rate/Amount].
+2. **Human-in-the-Loop Verification Grid**: Before committing uploaded bills to stock, shows a fast editable preview grid so the merchant confirms prices and quantities in 3 seconds.
+3. **Dynamic Hot-Reindexing**: Automatically calls uildIndex() and updates speech grammars whenever new items are imported.
