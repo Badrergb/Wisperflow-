@@ -1,0 +1,15 @@
+# Environment variables
+.env
+*.local
+
+# OS and Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Node / Build artifacts (if extended)
+node_modules/
+dist/
+build/
+*.log

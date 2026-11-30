@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Wisperflow Automated Test Runner</title>
+</head>
+<body>
+  <h1>Wisperflow Test Suite</h1>
+  <div id="results">Running tests...</div>
+  <iframe id="appFrame" src="../index.html" style="display:none;"></iframe>
+  <script>
+    window.addEventListener('load', () => {
+      const frame = document.getElementById('appFrame');
+      frame.onload = () => {
+        try {
+          const SolluBill = frame.contentWindow.SolluBill;
+          if (SolluBill && SolluBill.runAllTests) {
+            const results = SolluBill.runAllTests();
+            const failures = results.filter(r => !r.pass);
+            const div = document.getElementById('results');
+            if (failures.length === 0) {
+              div.innerHTML = `<h2 style="color:green;">All ${results.length} Tests Passed!</h2>`;
+            } else {
+              div.innerHTML = `<h2 style="color:red;">${failures.length} of ${results.length} Tests Failed</h2>`;
+            }
+          }
+        } catch(e) {
+          document.getElementById('results').innerHTML = `<h2 style="color:red;">Error: ${e.message}</h2>`;
+        }
+      };
+    });
+  </script>
+</body>
+</html>

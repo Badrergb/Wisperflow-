@@ -1,0 +1,7 @@
+services:
+  wisperflow:
+    build: .
+    container_name: wisperflow-sollubill
+    ports:
+      - "8080:80"
+    restart: unless-stopped
