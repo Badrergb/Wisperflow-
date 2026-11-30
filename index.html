@@ -612,6 +612,69 @@ button, select { font: inherit; }
   background: #1d4ed8;
 }
 
+/* =====================================================================
+   WISPERFLOW SIGNATURE AUDIO WAVE LOGO & ANIMATION
+   ===================================================================== */
+.wisperflow-voice-btn {
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 10px 20px;
+  height: 42px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 2px 6px rgba(37,99,235,0.3);
+  transition: all 0.2s ease;
+}
+.wisperflow-voice-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+.wisperflow-voice-btn.listening {
+  background: linear-gradient(135deg, #e11d48 0%, #be123c 100%) !important;
+  box-shadow: 0 0 15px rgba(225, 29, 72, 0.45) !important;
+}
+.wisperflow-wave-icon, .wisperflow-wave-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 20px;
+}
+.wisperflow-wave-icon span {
+  display: block;
+  width: 3.5px;
+  background: #ffffff;
+  border-radius: 2px;
+}
+.wisperflow-wave-icon span:nth-child(1) { height: 7px; }
+.wisperflow-wave-icon span:nth-child(2) { height: 14px; }
+.wisperflow-wave-icon span:nth-child(3) { height: 20px; }
+.wisperflow-wave-icon span:nth-child(4) { height: 14px; }
+.wisperflow-wave-icon span:nth-child(5) { height: 7px; }
+
+.wisperflow-wave-live span {
+  display: block;
+  width: 3.5px;
+  background: #ffffff;
+  border-radius: 2px;
+  animation: wisper-wave-pulse 0.9s ease-in-out infinite alternate;
+}
+.wisperflow-wave-live span:nth-child(1) { height: 6px; animation-delay: 0.15s; }
+.wisperflow-wave-live span:nth-child(2) { height: 16px; animation-delay: 0.35s; }
+.wisperflow-wave-live span:nth-child(3) { height: 22px; animation-delay: 0.0s; }
+.wisperflow-wave-live span:nth-child(4) { height: 15px; animation-delay: 0.45s; }
+.wisperflow-wave-live span:nth-child(5) { height: 8px; animation-delay: 0.2s; }
+
+@keyframes wisper-wave-pulse {
+  0% { transform: scaleY(0.35); opacity: 0.65; }
+  100% { transform: scaleY(1.3); opacity: 1; }
+}
+
 </style>
 </head>
 <body>
@@ -626,7 +689,7 @@ button, select { font: inherit; }
       <div class="pos-store-title">
         <h1 id="headerStoreName">Murugan Kirana Stores</h1>
         <div style="display:flex; align-items:center; gap:8px;">
-          <span class="powered-badge">⚡ Powered by Wisperflow AI</span>
+          <span class="powered-badge"><span class="wisperflow-wave-icon" style="height:12px; gap:2px; display:inline-flex; align-items:center; vertical-align:middle; margin-right:4px;"><span style="width:2px; height:4px; background:#60a5fa;"></span><span style="width:2px; height:9px; background:#60a5fa;"></span><span style="width:2px; height:13px; background:#60a5fa;"></span><span style="width:2px; height:9px; background:#60a5fa;"></span><span style="width:2px; height:4px; background:#60a5fa;"></span></span> Powered by Wisperflow AI</span>
           <span style="font-size:11px; font-weight:700; color:#059669;">● 100% Offline Ready</span>
         </div>
       </div>
@@ -678,8 +741,11 @@ button, select { font: inherit; }
       </div>
 
       <div style="display:flex; gap:10px; align-items:center; margin-top:12px; flex-wrap:wrap;">
-        <button id="micBtn" onclick="window.micStart && window.micStart();" style="background:#2563eb; color:#fff; font-weight:800; font-size:14px; padding:10px 20px; height:42px; border-radius:8px; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; box-shadow:0 2px 6px rgba(37,99,235,0.3);">
-          🎤 Speak
+        <button id="micBtn" onclick="window.micStart && window.micStart();" class="wisperflow-voice-btn">
+          <div class="wisperflow-wave-icon">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <span>Speak Order</span>
         </button>
         <button id="sendBtn" data-act="send" style="background:#f59e0b; color:#000; font-weight:800; font-size:14px; padding:10px 20px; height:42px; border-radius:8px; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; box-shadow:0 2px 6px rgba(245,158,11,0.3);">
           ⚡ Bill Order (Enter)
@@ -3651,7 +3717,7 @@ function micStart(){
   
   var btn = $('micBtn');
   if(btn) {
-    btn.innerHTML = '<span style="display:inline-block; width:10px; height:10px; background:#ef4444; border-radius:50%; margin-right:4px; animation:mic-blink 1s infinite;"></span> ⏹ Listening…';
+    btn.classList.add('listening'); btn.innerHTML = '<div class="wisperflow-wave-live"><span></span><span></span><span></span><span></span><span></span></div> <span>Listening...</span>';
     btn.style.background = '#dc2626';
   }
   if($('voiceNote')) {
@@ -3679,24 +3745,27 @@ function micStart(){
   
   rec.onerror=function(ev){
     var err = ev.error || 'unknown';
-    var msg = 'Mic: ' + err;
+    var plainMsg = 'Mic: ' + err;
+    var htmlMsg = plainMsg;
     if(err === 'not-allowed'){
-      msg = '⚠️ Microphone access blocked. Click the lock / tune icon in your browser address bar to <b>Allow Microphone</b>.';
+      plainMsg = '⚠️ Microphone access blocked. Please allow microphone in browser address bar.';
+      htmlMsg = plainMsg;
     } else if(err === 'network'){
-      msg = '⚠️ Chrome speech recognition requires an internet connection. <a href="javascript:void(0)" onclick="$(\'exBtn\').click(); $(\'sendBtn\').click();" style="color:#2563eb; font-weight:bold; text-decoration:underline;">Click here to simulate voice order</a> or tap product tiles below.';
+      plainMsg = '⚠️ Speech recognition requires internet connection. Tap product tiles below or click "Try Example".';
+      htmlMsg = '⚠️ Speech recognition requires internet connection. <a href="javascript:void(0)" onclick="$(\'exBtn\').click(); $(\'sendBtn\').click();" style="color:#60a5fa; font-weight:bold; text-decoration:underline;">Click here to simulate voice order</a> or tap product tiles below.';
     } else if(err === 'no-speech'){
-      msg = 'No voice heard. Speak clearly into your mic or click <b>"✨ Try Example"</b>.';
+      plainMsg = 'No voice heard. Speak clearly into your mic or click "Try Example".';
+      htmlMsg = plainMsg;
     }
-    note(msg);
-    if($('voiceNote')) $('voiceNote').innerHTML = msg;
+    note(plainMsg);
+    if($('voiceNote')) $('voiceNote').innerHTML = htmlMsg;
   };
   
   rec.onend=function(){
     rec=null;
     var b = $('micBtn');
     if(b){
-      b.innerHTML = '🎤 Speak';
-      b.style.background = '#2563eb';
+      b.classList.remove('listening'); b.innerHTML = '<div class="wisperflow-wave-icon"><span></span><span></span><span></span><span></span><span></span></div> <span>Speak Order</span>'; b.style.background = '';
     }
   };
   
@@ -3706,8 +3775,7 @@ function micStart(){
     rec=null;
     var b = $('micBtn');
     if(b){
-      b.innerHTML = '🎤 Speak';
-      b.style.background = '#2563eb';
+      b.classList.remove('listening'); b.innerHTML = '<div class="wisperflow-wave-icon"><span></span><span></span><span></span><span></span><span></span></div> <span>Speak Order</span>'; b.style.background = '';
     }
     note('Could not start microphone: ' + e.message);
   }
