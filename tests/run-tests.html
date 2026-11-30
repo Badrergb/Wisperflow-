@@ -3,31 +3,56 @@
 <head>
   <meta charset="utf-8">
   <title>Wisperflow Automated Test Runner</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 24px; background: #0f172a; color: #fff; }
+    h1 { font-size: 22px; margin-bottom: 12px; }
+    #results { font-size: 16px; margin-top: 16px; }
+    .pass { color: #10b981; font-weight: bold; }
+    .fail { color: #ef4444; font-weight: bold; }
+    ul { list-style: none; padding: 0; }
+    li { padding: 4px 0; border-bottom: 1px solid #1e293b; font-size: 13px; }
+  </style>
 </head>
 <body>
-  <h1>Wisperflow Test Suite</h1>
+  <h1>Wisperflow Pro Automated Test Runner</h1>
   <div id="results">Running tests...</div>
-  <iframe id="appFrame" src="../index.html" style="display:none;"></iframe>
+  <ul id="testList"></ul>
+  <iframe id="appFrame" src="../index.html" style="width:1px; height:1px; opacity:0; position:absolute;"></iframe>
   <script>
-    window.addEventListener('load', () => {
+    function executeTests() {
       const frame = document.getElementById('appFrame');
-      frame.onload = () => {
-        try {
-          const SolluBill = frame.contentWindow.SolluBill;
-          if (SolluBill && SolluBill.runAllTests) {
-            const results = SolluBill.runAllTests();
-            const failures = results.filter(r => !r.pass);
-            const div = document.getElementById('results');
-            if (failures.length === 0) {
-              div.innerHTML = `<h2 style="color:green;">All ${results.length} Tests Passed!</h2>`;
-            } else {
-              div.innerHTML = `<h2 style="color:red;">${failures.length} of ${results.length} Tests Failed</h2>`;
-            }
-          }
-        } catch(e) {
-          document.getElementById('results').innerHTML = `<h2 style="color:red;">Error: ${e.message}</h2>`;
+      const div = document.getElementById('results');
+      const list = document.getElementById('testList');
+      try {
+        const win = frame.contentWindow;
+        if (!win || !win.SolluBill || typeof win.SolluBill.runAllTests !== 'function') {
+          setTimeout(executeTests, 300);
+          return;
         }
-      };
+        const SolluBill = win.SolluBill;
+        if (typeof SolluBill.setSnapshot === 'function') {
+          try {
+            SolluBill.setSnapshot(win.localStorage.getItem('sollubill.v1'));
+          } catch(e) {}
+        }
+        const results = SolluBill.runAllTests();
+        const failures = results.filter(r => !r.ok);
+        if (failures.length === 0) {
+          div.innerHTML = `<h2 class="pass" id="testStatus">All ${results.length} Tests Passed! (100% Green)</h2>`;
+        } else {
+          div.innerHTML = `<h2 class="fail" id="testStatus">${failures.length} of ${results.length} Tests Failed</h2>`;
+        }
+        list.innerHTML = results.map(r => `
+          <li style="color:${r.ok ? '#94a3b8' : '#f87171'}">
+            ${r.ok ? '✓' : '✗'} ${r.name} ${r.detail ? '— <span style="color:#64748b">' + r.detail + '</span>' : ''}
+          </li>
+        `).join('');
+      } catch(e) {
+        div.innerHTML = `<h2 class="fail" id="testStatus">Error: ${e.message}</h2>`;
+      }
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(executeTests, 600);
     });
   </script>
 </body>
